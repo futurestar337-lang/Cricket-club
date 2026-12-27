@@ -102,11 +102,13 @@ function App() {
 
   const month = now.slice(0, 7), income = sum(H, 'Amount'), spent = sum(E, 'Amount');
   const views = {
-    Home: () => h`<div class="grid">${[['🧢', 'Active players', P.filter(p => p.Status === 'Active').length, 'Players'],
+    Home: () => h`<${React.Fragment}><div class="grid">${[['🧢', 'Active players', P.filter(p => p.Status === 'Active').length, 'Players'],
       ['💵', 'Collected this month', rs(sum(H.filter(t => String(t.Date).startsWith(month)), 'Amount')), 'History'],
       ['📅', 'Unpaid monthly', rs(sum(M, 'Remaining Amount')), 'Monthly'], ['🏏', 'Unpaid match', rs(sum(X, 'Remaining Amount')), 'Match'],
       ['💰', 'Total collected', rs(income), 'History'], ['🧾', 'Expenses', rs(spent), 'Expenses'], ['🏆', 'Balance', rs(income - spent), 'Backup']]
-      .map(([i, a, b, to], n) => h`<button class="tile" key=${a} style=${{ '--h': [150, 205, 28, 350, 265, 12, 45][n], animationDelay: n * 70 + 'ms' }} onClick=${() => setTab(to)}><i>${i}</i><small>${a}</small><b>${b}</b></button>`)}</div>`,
+      .map(([i, a, b, to], n) => h`<button class="tile" key=${a} style=${{ '--h': [150, 205, 28, 350, 265, 12, 45][n], animationDelay: n * 70 + 'ms' }} onClick=${() => setTab(to)}><small>${a}</small><b>${b}</b></button>`)}</div>
+      <div class="quick">${[['+ Monthly fee money', 'Monthly', '#16875a'], ['+ Match fee money', 'Match', '#1b6fa8'], ['+ Add expense', 'Expenses', '#a62632'], ['+ New player', 'Players', '#b4650f']]
+      .map(([a, to, c]) => h`<button key=${to} style=${{ background: c }} onClick=${() => { setTab(to); scrollTo(0, 0); }}>${a}</button>`)}</div><//>`,
     Players: () => records('savePlayer', 'Player ID', [['Full Name', 'text'], ['Phone Number', 'tel'], ['Age', 'number'], ['Joining Date', 'date'], ['Status', '', ['Active', 'Inactive']], ['Photo', 'file']], P, 'Full Name', r => `${r['Player ID']}, ${r['Phone Number']}, ${r.Status}`),
     Monthly: () => fees('monthly', M, 'Payment ID', 'Month', 'Total Fee'),
     Match: () => fees('match', X, 'Match ID', 'Match Date', 'Match Fee'),
