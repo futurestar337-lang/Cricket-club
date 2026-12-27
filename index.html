@@ -10,6 +10,20 @@ button,input,select{font:inherit;padding:10px;border-radius:6px;border:1px solid
 button{cursor:pointer;white-space:nowrap}button.p{background:var(--g);color:#fff}button:disabled{opacity:.5}
 input,select{width:100%;margin:4px 0}.row{background:var(--card);border-bottom:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .msg{border-left:4px solid var(--red);padding:8px;background:var(--card)}
+header{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0e4d3a,#12876a,#1b4f9c);box-shadow:0 6px 16px #0005;text-shadow:0 2px 0 #0006}
+.ball{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#b51f2e 45%,#520710);box-shadow:0 5px 8px #0007;animation:roll 3s linear infinite;border-right:2px dashed #fff}
+button{border:0;border-radius:12px;box-shadow:0 4px 0 #0003,0 6px 12px #0002;transition:transform .12s}button:active{transform:translateY(4px);box-shadow:none}
+button.p{background:linear-gradient(#1aa57c,#0e6b4f)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:700px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;white-space:normal;color:#fff;padding:16px;background:linear-gradient(145deg,hsl(var(--h) 70% 46%),hsl(var(--h) 75% 28%));box-shadow:0 7px 0 hsl(var(--h) 75% 20%),0 12px 18px #0004;animation:pop .5s both}
+.tile i{font-size:30px;font-style:normal}.tile b{font-size:21px}
+.card,.row,.box{background:var(--card);border-radius:14px;box-shadow:0 5px 14px #0002}.card{padding:12px;margin-bottom:12px}.row{margin-bottom:8px;border:0}
+.view{animation:pop .35s both}.grow{flex:1}
+.face{width:48px;height:48px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;flex:none;background:linear-gradient(#f7b733,#fc4a1a);color:#fff;font-weight:700;box-shadow:0 4px 8px #0005}
+.sheet{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:5}.box{width:100%;max-width:380px;padding:18px;animation:pop .3s both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) rotateX(-25deg) scale(.94)}}
+@keyframes roll{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{header,nav,main>:not(.receipt),.receipt button{display:none!important}}
 </style></head><body><div id="root"></div>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
